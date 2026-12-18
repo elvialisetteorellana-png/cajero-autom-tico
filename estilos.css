@@ -1,0 +1,80 @@
+body {
+    font-family: Arial, sans-serif;
+    background-color: #e8eef5;
+    text-align: center;
+    margin: 0;
+    padding: 30px;
+}
+
+.cajero {
+    background-color: white;
+    width: 90%;
+    max-width: 500px;
+    margin: auto;
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 0 15px #aaa;
+}
+
+h1 {
+    color: #123d70;
+}
+
+.cuenta {
+    background-color: #123d70;
+    color: white;
+    padding: 15px;
+    border-radius: 10px;
+}
+
+#saldo {
+    font-size: 30px;
+    font-weight: bold;
+}
+
+.informacion {
+    background-color: #eef4fa;
+    padding: 10px;
+    margin: 15px 0;
+    border-radius: 10px;
+}
+
+.botones {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+button {
+    background-color: #1769aa;
+    color: white;
+    padding: 12px;
+    border: none;
+    border-radius: 8px;
+    margin: 8px 0;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #0c4778;
+}
+
+input {
+    width: 90%;
+    padding: 12px;
+    margin: 10px;
+    box-sizing: border-box;
+    border: 1px solid #aaa;
+    border-radius: 8px;
+}
+
+.acciones {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+}
+
+#mensaje {
+    font-weight: bold;
+    margin-top: 20px;
+}

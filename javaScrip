@@ -1,0 +1,74 @@
+let saldo = 2500;
+let comision = 0;
+
+// Cambiar estos valores según el CI
+let digitoMayor = 1;
+let digitoMenor = 1;
+
+let minimo = 50 + digitoMayor;
+let maximo = 1000 * digitoMenor;
+
+// Mostrar información de la cuenta
+document.getElementById("minimo").textContent = minimo;
+document.getElementById("maximo").textContent = maximo;
+document.getElementById("comision").textContent = comision;
+
+// Seleccionar importes predeterminados
+function seleccionar(cantidad) {
+    document.getElementById("importe").value = cantidad;
+}
+
+// Realizar retiro
+function retirar() {
+
+    let campo = document.getElementById("importe");
+    let importe = Number(campo.value);
+    let mensaje = document.getElementById("mensaje");
+
+    // Validar campo vacío
+    if (campo.value.trim() === "") {
+        mensaje.textContent = "Ingrese un importe.";
+        return;
+    }
+
+    // Validar número entero positivo
+    if (!Number.isInteger(importe) || importe <= 0) {
+        mensaje.textContent =
+            "El importe debe ser un número entero positivo.";
+        return;
+    }
+
+    // Validar retiro mínimo y máximo
+    if (importe < minimo || importe > maximo) {
+        mensaje.textContent =
+            "El importe está fuera de los límites permitidos.";
+        return;
+    }
+
+    // Validar saldo suficiente
+    if (importe + comision > saldo) {
+        mensaje.textContent = "Saldo insuficiente.";
+        return;
+    }
+
+    // Descontar importe y comisión
+    saldo = saldo - importe - comision;
+
+    // Actualizar saldo en pantalla
+    document.getElementById("saldo").textContent =
+        "Bs " + saldo.toLocaleString("es-BO");
+
+    mensaje.textContent =
+        "Retiro exitoso de Bs " + importe;
+
+    // Limpiar campo
+    campo.value = "";
+}
+
+// Cancelar operación
+function cancelar() {
+    document.getElementById("importe").value = "";
+
+    document.getElementById("mensaje").textContent =
+        "Operación cancelada.";
+}

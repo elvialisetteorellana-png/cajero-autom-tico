@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simulador de Cajero Automático</title>
+    <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+
+    <div class="cajero">
+
+        <h1>CAJERO AUTOMÁTICO</h1>
+
+        <div class="cuenta">
+            <h2>Saldo disponible</h2>
+            <p id="saldo">Bs 2.500</p>
+        </div>
+
+        <div class="informacion">
+            <p>Retiro mínimo: Bs <span id="minimo"></span></p>
+            <p>Retiro máximo: Bs <span id="maximo"></span></p>
+            <p>Comisión por retiro: Bs <span id="comision"></span></p>
+        </div>
+
+        <h3>Seleccione el importe que desea retirar</h3>
+
+        <div class="botones">
+            <button onclick="seleccionar(55)">Bs 55</button>
+            <button onclick="seleccionar(100)">Bs 100</button>
+            <button onclick="seleccionar(200)">Bs 200</button>
+            <button onclick="seleccionar(500)">Bs 500</button>
+        </div>
+
+        <label for="importe">Otro importe:</label>
+
+        <input type="number" id="importe"
+               placeholder="Ingrese el importe">
+
+        <div class="acciones">
+            <button onclick="retirar()">Retirar dinero</button>
+            <button onclick="cancelar()">Cancelar</button>
+        </div>
+
+        <p id="mensaje"></p>
+
+    </div>
+
+    <script src="javaScrip"></script>
+
+</body>
+</html>
